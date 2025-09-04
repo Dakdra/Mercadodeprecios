@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supermercado Matemático - Lista de Precios</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap');
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #6dd5ed, #2193b0);
+            color: #333;
+            margin: 0;
+            padding: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1300px;
+            background-color: #ffffff;
+            padding: 25px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #343a40;
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-weight: 900;
+            font-size: 2.8em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #005a8d;
+            margin-top: -10px;
+            margin-bottom: 25px;
+            font-size: 1.3em;
+            font-weight: 700;
+        }
+
+        .budget-banner {
+            background-color: #48c774;
+            border-radius: 50px;
+            padding: 15px 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .budget-banner h2 {
+            color: #ffffff;
+            margin: 0;
+            font-size: 2em;
+            font-weight: 900;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        h3 {
+            text-align: center;
+            color: #4a4a4a;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-top: 40px;
+            font-weight: 700;
+            font-size: 1.8em;
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .offer-card {
+            background-color: #ffdd57;
+            border: 3px dashed #ff9f43;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transform: rotate(-2deg);
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            box-shadow: 5px 5px 10px rgba(0,0,0,0.1);
+        }
+        
+        .offer-card:hover {
+            transform: rotate(0deg) scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            z-index: 10;
+        }
+
+        .offer-card h4 {
+            margin: 0 0 10px 0;
+            color: #b83b5e;
+            font-size: 1.2em;
+            font-weight: 900;
+        }
+
+        .offer-card p {
+            margin: 0;
+            font-size: 1em;
+            line-height: 1.4;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .product-card {
+            border: 2px solid #f1f1f1;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            background-color: #ffffff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .product-card h4 {
+            margin: 5px 0 10px 0;
+            font-size: 1.1em;
+            color: #005a8d;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+        }
+
+        .product-card .price {
+            font-size: 1.4em;
+            font-weight: 900;
+            color: #363636;
+            background: #e0f7fa;
+            border-radius: 20px;
+            padding: 3px 12px;
+            display: inline-block;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🛒 Supermercado Matemático 🛒</h1>
+        <p class="subtitle">Profesor Daniel Chablé</p>
+
+        <div class="budget-banner">
+            <h2>Presupuesto Total: $500.00 MXN</h2>
+        </div>
+
+        <h3>🔥 Ofertas Especiales 🔥</h3>
+        <div id="offers-grid" class="offers-grid">
+            <!-- Las ofertas se insertarán aquí -->
+        </div>
+
+        <div id="categories-container">
+             <!-- Las categorías y productos se insertarán aquí -->
+        </div>
+    </div>
+
+    <script>
+        const offers = [
+            { title: "¡3x2 en Refrescos!", details: "Paga 2 y llévate 3. <br>(Precio unitario: $28.50)" },
+            { title: "¡Papas con 20% DTO!", details: "Precio regular: $35.00 <br>¡Calcula tu ahorro!" },
+            { title: "Combo Leche y Pan", details: "Llévate Leche (1L) y Pan de Caja por solo <strong>$60.00</strong>" },
+            { title: "Doble Atún", details: "2 latas por <strong>$35.00</strong> <br>(Precio unitario: $19.50)" }
+        ];
+
+        const products = [
+            // Bebidas
+            { name: 'Refresco (2 litros)', price: 28.50, category: 'Bebidas' },
+            { name: 'Jugo de naranja (1 litro)', price: 22.00, category: 'Bebidas' },
+            { name: 'Agua embotellada (1.5 litros)', price: 15.00, category: 'Bebidas' },
+            { name: 'Leche (1 litro)', price: 24.50, category: 'Bebidas' },
+            // Botanas
+            { name: 'Papas fritas (bolsa grande)', price: 35.00, category: 'Botanas' },
+            { name: 'Palomitas (microondas)', price: 18.00, category: 'Botanas' },
+            { name: 'Cacahuates (200g)', price: 25.50, category: 'Botanas' },
+            { name: 'Galletas saladas (caja)', price: 20.00, category: 'Botanas' },
+            // Frutas y Verduras
+            { name: 'Manzanas (1 kg)', price: 38.00, category: 'Frutas y Verduras' },
+            { name: 'Plátanos (1 kg)', price: 19.50, category: 'Frutas y Verduras' },
+            { name: 'Naranjas (1 kg)', price: 16.00, category: 'Frutas y Verduras' },
+            { name: 'Jitomates (1 kg)', price: 25.00, category: 'Frutas y Verduras' },
+            { name: 'Cebollas (1 kg)', price: 18.50, category: 'Frutas y Verduras' },
+            // Panadería
+            { name: 'Pan de caja (grande)', price: 42.00, category: 'Panadería' },
+            { name: 'Tortillas de harina (paq.)', price: 26.50, category: 'Panadería' },
+            { name: 'Donas (paquete de 4)', price: 30.00, category: 'Panadería' },
+            // Abarrotes
+            { name: 'Frijoles enlatados (lata)', price: 14.00, category: 'Abarrotes' },
+            { name: 'Atún enlatado (lata)', price: 19.50, category: 'Abarrotes' },
+            { name: 'Sopa de pasta (paquete)', price: 8.50, category: 'Abarrotes' },
+            { name: 'Arroz (1 kg)', price: 29.00, category: 'Abarrotes' },
+            { name: 'Huevo (docena)', price: 36.00, category: 'Abarrotes' },
+        ];
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const offersGrid = document.getElementById('offers-grid');
+            offers.forEach(offer => {
+                const card = document.createElement('div');
+                card.className = 'offer-card';
+                card.innerHTML = `
+                    <h4>${offer.title}</h4>
+                    <p>${offer.details}</p>
+                `;
+                offersGrid.appendChild(card);
+            });
+
+            const categoriesContainer = document.getElementById('categories-container');
+            const categories = [...new Set(products.map(p => p.category))];
+
+            categories.forEach(category => {
+                // Crear el título de la categoría
+                const categoryTitle = document.createElement('h3');
+                categoryTitle.textContent = category;
+                categoriesContainer.appendChild(categoryTitle);
+
+                // Crear el contenedor para los productos de esta categoría
+                const productGrid = document.createElement('div');
+                productGrid.className = 'product-grid';
+                
+                // Filtrar y mostrar productos de la categoría actual
+                products.filter(p => p.category === category).forEach(product => {
+                    const card = document.createElement('div');
+                    card.className = 'product-card';
+                    card.innerHTML = `
+                        <h4>${product.name}</h4>
+                        <p class="price">$${product.price.toFixed(2)}</p>
+                    `;
+                    productGrid.appendChild(card);
+                });
+
+                categoriesContainer.appendChild(productGrid);
+            });
+        });
+
+    </script>
+</body>
+</html>
+
